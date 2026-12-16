@@ -1,440 +1,354 @@
-# Build Prompt: Conversational Retail Inventory Replenishment Advisor (POC)
-
-## Overview
-
-Build a full-stack web application called **Replenishment Advisor** — a conversational AI assistant that helps retail inventory planners and store managers make smarter, faster replenishment decisions.
-
-The application has three layers:
-- **Backend**: Python (FastAPI)
-- **Frontend**: React (Vite)
-- **Database**: SQLite
-
-This is a POC-grade application. Keep the code simple, readable, and functional. Prioritise working features over architectural perfection.
+# Build Prompt: Conversational AI Virtual Health Assistant for Patient Triage
+**TCS AI Friday Season 3 — Hackathon Problem Statement**
+_Source folder for all code: `C:\Users\GenAIKOCVISUSR33\Documents\test_t3`_
 
 ---
 
-## Tech Stack
+## 1. Problem Statement (Verbatim from AI Friday Season 3 Problem Sheet)
 
-| Layer | Technology |
+### Title
+**Conversational AI Virtual Health Assistant for Patient Triage**
+
+### Business Situation
+
+A regional healthcare network operates multiple clinics and a telehealth platform serving diverse patient populations. Patients seek symptom assessments via phone or online portals. Nurses and clinicians manage triage but face capacity constraints. The network wants to deploy an AI-powered virtual assistant to handle common queries, provide preliminary guidance, and escalate urgent cases to staff. This improves access, reduces wait times, and ensures appropriate care routing.
+
+### Current Challenges and Business Impact
+
+| Current Challenge | Business / Delivery Impact |
 |---|---|
-| Backend API | Python 3.11+, FastAPI, Uvicorn |
-| Database | SQLite (via Python `sqlite3` stdlib — no ORM) |
-| AI / Chat | LLM API call (HTTP POST to a configurable endpoint) with rule-based fallback |
-| Frontend | React 18, Vite, Axios, React Router v6 |
-| Styling | Plain CSS (no UI framework — keep it clean and minimal) |
-| Auth | Hardcoded demo users with JWT tokens (PyJWT) |
-| Data seeding | Python seed script generating synthetic data |
+| High volume of patient inquiries with symptom variability | Extended wait times and patient dissatisfaction |
+| Limited conversational capabilities in existing symptom checkers | Inaccurate triage and increased clinician workload |
+| Lack of integration with patient records and appointment systems | Fragmented patient experience and inefficient scheduling |
+| Need to comply with healthcare data privacy regulations | Constraints on data handling and system deployment |
+
+### Constraints (from Problem Statement)
+
+- Must comply with HIPAA and regional healthcare privacy laws
+- Must integrate securely with EHR and appointment scheduling APIs
+- Must provide audit trails for all interactions
+- Must ensure accessibility for diverse patient demographics
+
+### Data Considerations (from Problem Statement)
+
+The following data types are relevant to this problem:
+
+- Symptom and condition taxonomies
+- Anonymized historical patient query logs
+- EHR metadata
+- Appointment scheduling APIs
+- Privacy-preserving data handling protocols
+- Synthetic patient interaction data for training and testing
+
+> **Important:** Use synthetic or anonymized data only. Ensure data quality and relevance to the problem context. No real patient data may be used.
+
+### Solution Expectations (from Problem Statement)
+
+Build an **interactive web chatbot** that:
+1. Engages patients to collect symptom information conversationally
+2. Provides AI-driven triage recommendations with explanations
+3. Enables appointment booking via integration with scheduling systems
+4. Surfaces a **clinician dashboard** that displays escalated cases and interaction summaries
+
+**Deliverables** (as stated in problem sheet):
+- Working prototype demonstrating triage accuracy and reduced wait times
+- User guide
+- Technical documentation
+
+> _"Feel free to explore creative solutions that align with the problem context and objectives."_ — Problem Statement
 
 ---
 
-## Project Folder Structure
+## 2. Hackathon Context and Rules (from TCS AI Fridays Participant Handbook v1.0)
 
-```
-Test_Soln_T3/
-├── backend/
-│   ├── main.py                  # FastAPI app entry point
-│   ├── database.py              # SQLite connection and table creation
-│   ├── seed.py                  # Synthetic data seeder
-│   ├── auth.py                  # JWT login logic
-│   ├── models.py                # Pydantic request/response models
-│   ├── routers/
-│   │   ├── inventory.py         # Inventory endpoints
-│   │   ├── sales.py             # POS sales endpoints
-│   │   ├── suppliers.py         # Supplier endpoints
-│   │   ├── recommendations.py   # Reorder recommendation endpoints
-│   │   ├── chat.py              # Conversational AI endpoint
-│   │   └── audit.py             # Audit log endpoints
-│   ├── services/
-│   │   ├── recommendation_engine.py   # Rule-based reorder logic
-│   │   ├── llm_service.py             # LLM API call + fallback
-│   │   └── rag_context.py             # Context builder for RAG prompt
-│   ├── requirements.txt
-│   └── .env                     # LLM API key and base URL (not committed)
-│
-├── frontend/
-│   ├── index.html
-│   ├── vite.config.js
-│   ├── package.json
-│   └── src/
-│       ├── main.jsx
-│       ├── App.jsx
-│       ├── api.js               # Axios instance with base URL + auth header
-│       ├── AuthContext.jsx      # Login state context
-│       ├── pages/
-│       │   ├── Login.jsx
-│       │   ├── Dashboard.jsx
-│       │   ├── Inventory.jsx
-│       │   ├── Recommendations.jsx
-│       │   └── Chat.jsx
-│       ├── components/
-│       │   ├── Navbar.jsx
-│       │   ├── KPICard.jsx
-│       │   ├── InventoryTable.jsx
-│       │   ├── RecommendationTable.jsx
-│       │   ├── ChatWindow.jsx
-│       │   └── AlertBanner.jsx
-│       └── styles/
-│           └── global.css
-│
-└── README.md
-```
+### Event Format
+- **Match Time**: 4 hours (2:30 PM – 6:30 PM)
+- **Demo**: 30 minutes (6:30 PM – 7:00 PM), exactly **5 minutes per team**
+- **Wrap Up**: 7:00 PM – 7:30 PM
+
+### Team Composition
+- 5 members per team
+- Minimum 2 members must be Grade C1 or below
+
+### Non-Negotiable Development Rules
+
+The following rules are taken directly from the TCS AI Fridays Participant Handbook and are mandatory:
+
+1. **Do NOT use ChatGPT to craft the entire solution.** Use your own development skills.
+2. **Do NOT clone or copy entire GitHub repositories** as your solution. Use them only as reference or inspiration.
+3. **Do NOT use external APIs or Model-as-a-Service for the primary evaluated solution.** Use only the TCS Gen AI Lab infrastructure and provided models.
+4. **Use proper code commenting and modular design.**
+5. **Use a popular, scalable framework** to build the solution.
+6. **Use a vector database or traditional database** wherever applicable.
+7. **Build with an enterprise application development mindset**: focus on scalability, reliability, and maintainability.
+8. **Follow responsible AI principles**: fairness, accountability, and transparency.
+9. **Use only open-source, provided, or self-created synthetic datasets.** Cite all datasets and pre-trained models used.
+10. **Ensure every team member has a role** — evaluation criteria will assess team participation.
 
 ---
 
-## Database Schema (SQLite)
+## 3. Technology Environment (TCS Gen AI Lab — from Handbook Annexure)
 
-Create all tables in `database.py` on startup using `CREATE TABLE IF NOT EXISTS`.
+The solution must be built using the TCS Gen AI Lab infrastructure provided on the day. Do not assume any other environment.
 
-### `users`
-```sql
-CREATE TABLE IF NOT EXISTS users (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    username TEXT UNIQUE NOT NULL,
-    password_hash TEXT NOT NULL,
-    role TEXT NOT NULL   -- 'planner' or 'manager'
-);
+### Pre-installed Software on Lab Laptops
+- Python 3.12.8 (Global)
+- Microsoft VS Code
+- Ollama
+- Tesseract OCR
+- Apache Open Office
+
+### LLM API Endpoint (TCS Gen AI Lab)
+```
+Base URL : https://genailab.tcs.in
+API Key  : Will be provided on the day of the hackathon
 ```
 
-### `products`
-```sql
-CREATE TABLE IF NOT EXISTS products (
-    sku TEXT PRIMARY KEY,
-    name TEXT NOT NULL,
-    category TEXT NOT NULL
-);
+### Available Models — Use Only These
+
+**Cloud-hosted via TCS AI Lab MaaS:**
+
+| Model ID | Type |
+|---|---|
+| `azure/genailab-maas-gpt-35-turbo` | Chat LLM |
+| `azure/genailab-maas-gpt-4o` | Chat LLM (most capable GPT) |
+| `azure/genailab-maas-gpt-4o-mini` | Chat LLM (lightweight) |
+| `azure/genailab-maas-text-embedding-3-large` | Embedding Model |
+| `azure/genailab-maas-whisper` | Speech-to-Text |
+| `azure_ai/genailab-maas-DeepSeek-R1` | Reasoning LLM |
+| `azure_ai/genailab-maas-DeepSeek-V3-0324` | Chat LLM |
+| `azure_ai/genailab-maas-Llama-3.2-90B-Vision-Instruct` | Multimodal LLM |
+| `azure_ai/genailab-maas-Llama-3.3-70B-Instruct` | Chat LLM |
+| `azure_ai/genailab-maas-Llama-4-Maverick-17B-128E-Instruct-FP8` | Chat LLM |
+| `azure_ai/genailab-maas-Phi-3.5-vision-instruct` | Multimodal LLM |
+| `azure_ai/genailab-maas-Phi-4-reasoning` | Reasoning LLM |
+
+**Local SLMs (via Ollama — available offline):**
+
+| Model | Type |
+|---|---|
+| `llama-3.2-3b-it` | Chat SLM |
+| `gemma-3-4b-it` | Chat SLM |
+| `qwen-2.5.1-coder-it` | Coding SLM |
+| `deepseek-r1` | Reasoning SLM |
+| `gte-large` | Embedding SLM |
+
+### How to Connect to the LLM (from Handbook Sample Code)
+```python
+from langchain_openai import ChatOpenAI
+import httpx
+
+client = httpx.Client(verify=False)
+
+llm = ChatOpenAI(
+    base_url="https://genailab.tcs.in",
+    model="azure_ai/genailab-maas-DeepSeek-V3-0324",  # or any model from the list above
+    api_key="YOUR_KEY_PROVIDED_ON_THE_DAY",
+    http_client=client
+)
 ```
 
-### `stores`
-```sql
-CREATE TABLE IF NOT EXISTS stores (
-    store_id TEXT PRIMARY KEY,
-    store_name TEXT NOT NULL,
-    location TEXT NOT NULL
-);
-```
+### Embedding Model Connection
+```python
+from langchain_openai import OpenAIEmbeddings
 
-### `inventory`
-```sql
-CREATE TABLE IF NOT EXISTS inventory (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    sku TEXT NOT NULL,
-    store_id TEXT NOT NULL,
-    quantity INTEGER NOT NULL,
-    reorder_point INTEGER NOT NULL,
-    reorder_qty INTEGER NOT NULL,
-    last_updated TEXT NOT NULL,
-    FOREIGN KEY (sku) REFERENCES products(sku),
-    FOREIGN KEY (store_id) REFERENCES stores(store_id)
-);
-```
-
-### `pos_sales`
-```sql
-CREATE TABLE IF NOT EXISTS pos_sales (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    sku TEXT NOT NULL,
-    store_id TEXT NOT NULL,
-    sale_date TEXT NOT NULL,
-    qty_sold INTEGER NOT NULL
-);
-```
-
-### `suppliers`
-```sql
-CREATE TABLE IF NOT EXISTS suppliers (
-    supplier_id TEXT PRIMARY KEY,
-    name TEXT NOT NULL,
-    lead_time_days INTEGER NOT NULL,
-    availability_status TEXT NOT NULL   -- 'available', 'delayed', 'unavailable'
-);
-```
-
-### `product_supplier`
-```sql
-CREATE TABLE IF NOT EXISTS product_supplier (
-    sku TEXT NOT NULL,
-    supplier_id TEXT NOT NULL,
-    PRIMARY KEY (sku, supplier_id)
-);
-```
-
-### `reorder_recommendations`
-```sql
-CREATE TABLE IF NOT EXISTS reorder_recommendations (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    sku TEXT NOT NULL,
-    store_id TEXT NOT NULL,
-    recommended_qty INTEGER NOT NULL,
-    reason TEXT NOT NULL,
-    confidence TEXT NOT NULL,   -- 'high', 'medium', 'low'
-    source TEXT NOT NULL,       -- 'ai' or 'rule-based'
-    status TEXT NOT NULL,       -- 'pending', 'accepted', 'overridden'
-    created_at TEXT NOT NULL
-);
-```
-
-### `audit_log`
-```sql
-CREATE TABLE IF NOT EXISTS audit_log (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    username TEXT NOT NULL,
-    action TEXT NOT NULL,
-    detail TEXT,
-    timestamp TEXT NOT NULL
-);
+embedding_model = OpenAIEmbeddings(
+    base_url="https://genailab.tcs.in",
+    model="azure/genailab-maas-text-embedding-3-large",
+    api_key="YOUR_KEY_PROVIDED_ON_THE_DAY",
+    http_client=client
+)
 ```
 
 ---
 
-## Synthetic Data — seed.py
+## 4. What to Build — Application Specification
 
-The seed script must create:
-- **3 stores**: Store-A (London), Store-B (Manchester), Store-C (Birmingham)
-- **10 products** across 3 categories: Beverages, Snacks, Dairy
-- **2 suppliers**: FastSupply (lead time 2 days, available), SlowSupply (lead time 7 days, delayed)
-- **Inventory rows** for every product × store combination, with some below reorder point to trigger recommendations
-- **90 days of POS sales** (random daily qty between 5–50 per SKU/store), including one demand spike week (qty 80–120) in the last 14 days
-- **2 demo users**: `planner1` (role: planner, password: `demo1234`) and `manager1` (role: manager, password: `demo1234`)
-- **Pre-generated reorder recommendations** for all inventory rows below reorder point
+### Source Folder
+All code must be created in: `C:\Users\GenAIKOCVISUSR33\Documents\test_t3`
 
-Run with: `python seed.py` — idempotent (safe to re-run, clears and re-seeds).
+### Application Type
+A **Python-based web application** with:
+- A conversational chatbot front-end (web UI)
+- A backend API serving triage logic and AI responses
+- A clinician dashboard view
+- A local or vector database for session, symptom, and audit data
 
----
+### Core Features to Implement
 
-## Backend — FastAPI
+#### Feature 1 — Conversational Patient Triage Chatbot
+- Collect patient symptoms through multi-turn natural language conversation
+- Use an LLM (from the approved model list above) to interpret symptoms
+- Apply a RAG pipeline grounded in a symptom taxonomy knowledge base to produce triage recommendations
+- Assign triage urgency level: `Emergency`, `Urgent`, `Semi-urgent`, `Non-urgent`
+- Provide a plain-language explanation of the recommendation to the patient
+- Gracefully handle edge cases: vague symptoms, refusal to answer, language variations
 
-### `main.py`
-- Create the FastAPI app
-- Call `database.create_tables()` on startup
-- Include all routers with prefix `/api`
-- Enable CORS for `http://localhost:5173` (Vite dev server)
-- Serve on port `8000`
+#### Feature 2 — Appointment Booking Integration
+- After triage, offer appointment booking if urgency level is `Semi-urgent` or `Non-urgent`
+- Simulate appointment scheduling via a mock/synthetic scheduling API or local data store
+- Confirm booking with patient in the chat interface
 
-### Auth — `auth.py`
-- `POST /api/auth/login` — accepts `{username, password}`, returns `{access_token, role}`
-- Use `PyJWT` to sign tokens with a secret from `.env`
-- Password stored as bcrypt hash (`passlib`)
-- All non-login endpoints require `Authorization: Bearer <token>` header
+#### Feature 3 — Escalation to Clinician
+- If urgency level is `Emergency` or `Urgent`, immediately halt the conversation and escalate
+- Create a flagged escalation record in the database
+- Notify the clinician dashboard in real time (or on page refresh)
 
-### Role-based access:
-- **Planner** — can see all stores, all recommendations, accept/override recommendations
-- **Manager** — can see only their own store's inventory and recommendations (use `store_id` claim in JWT)
+#### Feature 4 — Clinician Dashboard
+- Separate view (role-based) showing:
+  - All active and escalated patient triage sessions
+  - Patient-reported symptoms and AI-generated triage summary for each session
+  - Urgency level badge per case
+  - Interaction timestamp
 
-### Routers
-
-#### `GET /api/inventory`
-- Query params: `store_id` (optional), `below_reorder_point` (bool, optional)
-- Returns list of inventory rows joined with product name and supplier info
-
-#### `GET /api/inventory/summary`
-- Returns: total SKUs, SKUs below reorder point, stores with stockout risk
-
-#### `GET /api/sales`
-- Query params: `sku`, `store_id`, `days` (default 30)
-- Returns daily sales for the period
-
-#### `GET /api/suppliers`
-- Returns all suppliers and their current availability status
-
-#### `GET /api/recommendations`
-- Query params: `store_id` (optional), `status` (optional)
-- Returns all reorder recommendations
-
-#### `PATCH /api/recommendations/{id}`
-- Body: `{status: "accepted" | "overridden"}`
-- Updates recommendation status and writes to audit log
-
-#### `POST /api/recommendations/generate`
-- Runs the recommendation engine over all inventory below reorder point
-- Calls LLM if available, falls back to rule-based logic
-- Saves results to `reorder_recommendations` table
-- Returns list of new recommendations generated
-
-#### `GET /api/audit`
-- Returns last 100 audit log entries
-
-#### `POST /api/chat`
-- Body: `{message: string, store_id: string (optional)}`
-- Builds a RAG context from current inventory, sales trend, supplier status
-- Calls the LLM with the context + user message
-- If LLM call fails or times out (5s), returns a rule-based text response
-- Logs the query to audit log
-- Returns: `{reply: string, source: "ai" | "rule-based", context_used: [...]}`
+#### Feature 5 — Audit Trail
+- Every patient interaction, triage decision, escalation, and appointment booking must be logged
+- Log must include: session ID, timestamp, action, AI model used, triage output
 
 ---
 
-## AI / LLM Integration
+## 5. Suggested Technical Architecture
 
-### `services/llm_service.py`
-
-- Read `LLM_API_URL`, `LLM_API_KEY`, and `LLM_MODEL` from `.env`
-- Send a `POST` request with:
-  ```json
-  {
-    "model": "<LLM_MODEL>",
-    "messages": [
-      {"role": "system", "content": "<system_prompt>"},
-      {"role": "user", "content": "<user_message>"}
-    ],
-    "max_tokens": 500
-  }
-  ```
-- Timeout: 5 seconds
-- On timeout or HTTP error → return `None` (triggers rule-based fallback)
-
-### System prompt template (in `rag_context.py`):
-```
-You are a retail inventory replenishment advisor. Answer concisely based only on the data provided.
-
-Current inventory context:
-{inventory_summary}
-
-Recent sales trends (last 14 days):
-{sales_summary}
-
-Supplier status:
-{supplier_summary}
-
-Rules:
-- If a SKU is below its reorder point, recommend reordering immediately.
-- If a supplier is delayed, suggest alternative quantities or flag the risk.
-- If data is missing, say so clearly. Do not guess.
-- Respond in plain English. Keep answers under 150 words.
-```
-
-### `services/recommendation_engine.py` (rule-based fallback):
-- For each inventory row where `quantity < reorder_point`:
-  - If supplier availability = `available`: recommend `reorder_qty`, confidence = `high`
-  - If supplier availability = `delayed`: recommend `reorder_qty * 1.5` (buffer), confidence = `medium`, flag delay
-  - If supplier availability = `unavailable`: recommend 0, flag as exception, confidence = `low`
-- Return structured list of recommendations with reason text
-
----
-
-## Frontend — React
-
-### Pages
-
-#### `Login.jsx`
-- Simple form: username + password
-- POST to `/api/auth/login`
-- Store JWT and role in `localStorage` and `AuthContext`
-- Redirect to `/dashboard`
-
-#### `Dashboard.jsx`
-- Shows 4 KPI cards at the top:
-  - Total SKUs tracked
-  - SKUs below reorder point (highlighted red if > 0)
-  - Stockout risk stores
-  - Pending recommendations
-- Bar chart (plain SVG or a simple `<canvas>` chart) showing reorder accuracy vs stockout rate vs decision time (use the placeholder values: Baseline 100, Pilot: 112 / 72 / 55)
-- Recent alerts: list of inventory rows below reorder point
-- Quick link buttons: "Go to Chat Advisor" and "View Recommendations"
-
-#### `Inventory.jsx`
-- Table of all inventory rows
-- Columns: SKU, Product Name, Category, Store, Current Qty, Reorder Point, Reorder Qty, Supplier, Supplier Status, Last Updated
-- Filter bar: store selector dropdown, "Show only below reorder point" checkbox
-- Rows where `quantity < reorder_point` highlighted in red
-
-#### `Recommendations.jsx`
-- Table of reorder recommendations
-- Columns: SKU, Product, Store, Recommended Qty, Reason, Confidence, Source (AI/Rule), Status, Created At
-- Action buttons per row: **Accept** / **Override** (only for `pending` status)
-- Filter by: store, status
-- "Generate Recommendations" button at top — calls `POST /api/recommendations/generate`
-- Confidence shown as coloured badge: green (high), amber (medium), red (low)
-
-#### `Chat.jsx`
-- Chat window with message history (bubbles: user = right, assistant = left)
-- Text input at the bottom + Send button
-- Each AI response shows a small tag: `AI` or `Rule-based`
-- If source = `rule-based`, show a yellow banner: "Live AI unavailable — showing rule-based response"
-- Include 3 example prompt chips above the input:
-  - "Which SKUs are at risk of stockout this week?"
-  - "What should I reorder for Store-A today?"
-  - "Is SlowSupply causing any replenishment issues?"
-
-### `Navbar.jsx`
-- App name on the left: **Replenishment Advisor**
-- Navigation links: Dashboard | Inventory | Recommendations | Chat
-- Right side: logged-in username + role badge + Logout button
-
----
-
-## `.env` file (backend)
+> This is a suggested approach only. Teams are free to adapt it as long as the development rules (Section 2) are met.
 
 ```
-LLM_API_URL=https://your-llm-endpoint/v1/chat/completions
-LLM_API_KEY=your-api-key-here
-LLM_MODEL=your-model-name-here
-JWT_SECRET=changeme-use-a-strong-secret
+┌─────────────────────────────────────────────────────────────┐
+│                        Web Application                       │
+│  ┌──────────────────────┐   ┌────────────────────────────┐  │
+│  │  Patient Chat UI     │   │  Clinician Dashboard UI    │  │
+│  └──────────────────────┘   └────────────────────────────┘  │
+└─────────────────────────────┬───────────────────────────────┘
+                              │
+                   ┌──────────▼──────────┐
+                   │   Python Backend    │
+                   │  (FastAPI/Streamlit/│
+                   │   Flask/Gradio)     │
+                   └──────────┬──────────┘
+          ┌───────────────────┼───────────────────┐
+          │                   │                   │
+ ┌────────▼───────┐  ┌────────▼────────┐  ┌──────▼───────┐
+ │  LLM Service   │  │  RAG Pipeline   │  │  Database    │
+ │  (via TCS Lab  │  │  (Symptom KB +  │  │  (SQLite /   │
+ │   API above)   │  │   Vector Store) │  │   ChromaDB / │
+ └────────────────┘  └─────────────────┘  │   FAISS)     │
+                                          └──────────────┘
 ```
+
+### Recommended Python Stack
+- **Web framework**: Streamlit (simplest for hackathon) or FastAPI + a minimal HTML/JS frontend
+- **LLM integration**: `langchain-openai` → TCS Gen AI Lab endpoint
+- **RAG**: `langchain` with `Chroma` or `FAISS` as vector store
+- **Embeddings**: `azure/genailab-maas-text-embedding-3-large` via TCS Lab
+- **Database**: SQLite (via Python `sqlite3`) for session and audit data; ChromaDB for vector store
+- **PDF/document parsing**: `pdfminer` or `pytesseract` (Tesseract is pre-installed)
 
 ---
 
-## `requirements.txt`
+## 6. Synthetic Data to Create
 
-```
-fastapi
-uvicorn[standard]
-passlib[bcrypt]
-pyjwt
-python-dotenv
-httpx
-```
+Since real patient data cannot be used, the solution must generate or include synthetic data. Create the following:
 
----
+### Symptom Taxonomy Knowledge Base
+A set of documents or records covering at minimum:
+- 20+ common symptom descriptions (e.g., chest pain, shortness of breath, fever, headache, rash)
+- Associated condition possibilities (non-diagnostic, informational only)
+- Recommended triage urgency for each symptom cluster
+- When to seek emergency care vs. schedule an appointment
 
-## `package.json` dependencies (frontend)
+### Synthetic Patient Interaction Logs
+- 10–15 sample conversation transcripts (Q&A format)
+- Cover at least: 1 emergency case, 2 urgent cases, 3 semi-urgent, 3 non-urgent
+- Include edge cases: incomplete symptom info, patient refuses to answer, multilingual input
 
-```
-react, react-dom, react-router-dom, axios
-```
-
-Dev: `vite`, `@vitejs/plugin-react`
-
-No other UI libraries. Keep it vanilla React + CSS.
+### Mock EHR / Appointment Data
+- 5–10 synthetic patient profiles (name, DOB, existing conditions — all fake)
+- 3–5 appointment slots per clinic (date, time, clinician name, specialty)
 
 ---
 
-## README.md
+## 7. Submission Requirements (from Handbook Section 8.7)
 
-Include:
-1. Prerequisites: Python 3.11+, Node 18+
-2. Setup steps:
-   - `cd backend && pip install -r requirements.txt`
-   - `python seed.py` — seeds the database
-   - `uvicorn main:app --reload --port 8000` — starts backend
-   - `cd ../frontend && npm install && npm run dev` — starts frontend on port 5173
-3. Demo credentials: `planner1 / demo1234` and `manager1 / demo1234`
-4. LLM config: edit `.env` to point to any OpenAI-compatible API
+Each team must submit the following by the deadline:
 
----
+| Deliverable | Required |
+|---|---|
+| Source code with README | ✅ Mandatory |
+| Model notebook(s) or pipeline with explanation | ✅ Mandatory |
+| Presentation deck: Problem Statement, Solution Approach, AI/ML Techniques, Challenges Faced | ✅ Mandatory |
+| Demo video (max 5 minutes) | Optional |
 
-## Build Rules (Do Not Deviate)
-
-1. **No ORM** — use raw `sqlite3` with parameterised queries only (`?` placeholders, never f-strings in SQL)
-2. **No external CSS framework** — plain CSS in `global.css` only
-3. **No Redux or Zustand** — use React `useState`, `useEffect`, and `useContext` only
-4. **No Docker** — run directly with `uvicorn` and `npm run dev`
-5. **All errors handled** — every API call must have a `try/except` (backend) and `.catch()` (frontend); never let an unhandled exception crash the app
-6. **LLM is optional** — the app must work fully without an LLM key; rule-based fallback must cover every chat question and recommendation
-7. **Audit every write** — any `PATCH` or `POST` that changes data must write one row to `audit_log`
-8. **Seed is idempotent** — `seed.py` must `DELETE FROM` all tables before inserting, so it can be re-run safely
+### README Must Include
+- How to run the application locally
+- Python version and dependencies (`requirements.txt`)
+- How to configure the LLM API key
+- Description of each module
+- Data sources used (synthetic datasets must be labelled as synthetic)
 
 ---
 
-## What "Done" Looks Like
+## 8. Evaluation Criteria (from Handbook Section 8.8)
 
-- [ ] `python seed.py` runs without error and populates the database
-- [ ] `uvicorn main:app --reload` starts with no import errors
-- [ ] `npm run dev` starts the React app on port 5173
-- [ ] Login works for both demo users
-- [ ] Dashboard shows KPI cards and at-risk SKUs
-- [ ] Inventory table loads, filters by store and reorder status
-- [ ] Recommendations page loads and Accept/Override buttons update the row
-- [ ] "Generate Recommendations" button creates new recommendations for all at-risk SKUs
-- [ ] Chat returns a response (AI or rule-based) for all three example prompts
-- [ ] All writes appear in the audit log
-- [ ] No console errors in browser; no uncaught exceptions in backend logs
+Projects are evaluated on a blend of innovation, impact, and execution:
+
+| Criterion | Description |
+|---|---|
+| **Participation & Engagement** | Active involvement of all team members during the session |
+| **Completion of Hands-on Activities** | Working, runnable application by end of match time |
+| **Working Application** | End-to-end prototype demonstrating the triage, escalation, and dashboard features |
+| **Creativity & Innovation** | Novel use of AI, unique UX, or creative problem-solving approach |
+| **Understanding (Quizzes & Debates)** | Team's ability to explain and defend their solution to the jury |
+
+---
+
+## 9. Demo Structure (from Handbook Section 8.6.1)
+**Total time: 5 minutes. All team members must speak.**
+
+| Segment | Duration | Content |
+|---|---|---|
+| Introduction | 30 sec | Team name, problem statement, objective of your solution |
+| Problem Context | 30 sec | What challenge you are solving and why it matters |
+| Solution Overview | 1 min | AI model(s) used, approach, tools, innovation introduced |
+| Live Demo / Walkthrough | 2 min | Demonstrate working prototype — triage flow, escalation, dashboard |
+| Results & Metrics | 30 sec | Accuracy of triage, response quality, audit completeness |
+| Conclusion | 30 sec | Key outcomes, limitations, possible future enhancements |
+
+---
+
+## 10. What "Done" Looks Like
+
+The solution is considered complete when all of the following are true:
+
+- [ ] The chatbot launches and accepts a patient symptom query
+- [ ] The LLM (via TCS Gen AI Lab endpoint) returns a triage recommendation with explanation
+- [ ] Urgency level is correctly assigned (`Emergency`, `Urgent`, `Semi-urgent`, `Non-urgent`)
+- [ ] Emergency/Urgent cases are escalated and appear on the clinician dashboard
+- [ ] Non-urgent cases are offered an appointment booking flow
+- [ ] Appointment booking is confirmed in the chat
+- [ ] Every interaction is written to an audit log
+- [ ] The clinician dashboard loads and shows all escalated cases with summaries
+- [ ] The application runs without crash on Python 3.12.8
+- [ ] All LLM calls go through `https://genailab.tcs.in` only — no external APIs
+- [ ] README is complete and the app can be launched by another team member following it
+- [ ] Synthetic data is labelled as synthetic in code and documentation
+
+---
+
+## 11. Important Reminders (directly from Handbook)
+
+> _"Use only open-source or provided datasets or you can create your own synthetic data."_
+
+> _"Avoid using ChatGPT to craft the entire solution."_
+
+> _"Avoid cloning GitHub repositories for developing the entire solution."_
+
+> _"You should build your solution with an enterprise application development mindset, focusing on scalability, reliability, and maintainability."_
+
+> _"Ensure responsible AI principles are followed: fairness, accountability, and transparency."_
+
+> _"Cite all datasets and pre-trained models used."_
+
+> _"To ensure a level playing field, please use the underlying infrastructure and models provided for the hackathon. This means avoiding external APIs or Model-as-a-Service for your primary solution that will be evaluated."_
+
+---
+
+_This prompt is derived entirely from: (1) TCS AI Friday Season 3 – Problem Statements (12 November 2026) and (2) TCS AI Fridays Participant Handbook Version 1.0 (01 August 2025). No assumptions have been made beyond what is stated in those two documents._
